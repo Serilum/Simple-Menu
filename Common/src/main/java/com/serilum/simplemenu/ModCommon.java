@@ -1,7 +1,7 @@
 package com.serilum.simplemenu;
 
-import com.natamus.collective.globalcallbacks.MainMenuLoadedCallback;
-import com.natamus.collective.services.Services;
+import com.serilum.collective.globalcallbacks.MainMenuLoadedCallback;
+import com.serilum.collective.services.Services;
 import com.serilum.simplemenu.config.ConfigHandler;
 import com.serilum.simplemenu.data.Constants;
 import com.serilum.simplemenu.util.Reference;

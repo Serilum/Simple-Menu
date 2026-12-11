@@ -1,7 +1,7 @@
 package com.serilum.simplemenu.mixin;
 
-import com.natamus.collective.functions.ScreenFunctions;
-import com.natamus.collective.services.Services;
+import com.serilum.collective.functions.ScreenFunctions;
+import com.serilum.collective.services.Services;
 import com.serilum.simplemenu.config.ConfigHandler;
 import com.serilum.simplemenu.data.Buttons;
 import com.serilum.simplemenu.data.Constants;
@@ -37,7 +37,7 @@ public abstract class ScreenMixin {
 			}
 			else if (buttonMessage.equals(Constants.realmsButtonComponent)) {
 				if (ConfigHandler.hideMinecraftRealmsButton) {
-					button.visible = false;
+					button.setVisible(false);
 				}
 
 				if (ConfigHandler.enableServerPromoButton) {

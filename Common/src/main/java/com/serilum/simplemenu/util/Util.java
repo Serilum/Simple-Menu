@@ -3,12 +3,13 @@ package com.serilum.simplemenu.util;
 import com.mojang.blaze3d.Blaze3D;
 import com.mojang.blaze3d.platform.IconSet;
 import com.mojang.blaze3d.platform.NativeImage;
-import com.natamus.collective.functions.DataFunctions;
+import com.serilum.collective.functions.DataFunctions;
 import com.serilum.simplemenu.config.ConfigHandler;
 import com.serilum.simplemenu.data.Constants;
 import com.serilum.simplemenu.data.Variables;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.IoSupplier;
 import org.lwjgl.sdl.SDLSurface;
@@ -66,9 +67,9 @@ public class Util {
 
 			InputStream logoInputStream = new FileInputStream(logoFile);
 			NativeImage logoNativeImage = NativeImage.read(logoInputStream);
-			DynamicTexture logoTexture = new DynamicTexture(logoIdentifier::toString, logoNativeImage);
+			TextureResources logoTexture = TextureResources.from2dImage(logoIdentifier::toString, logoNativeImage);
 
-			Minecraft.getInstance().getTextureManager().register(logoIdentifier, logoTexture);
+			Minecraft.getInstance().getTextureManager().registerProvider(logoIdentifier, new ExternalTextureProvider(logoTexture));
 
 			logoNativeImage.close();
 
@@ -91,9 +92,9 @@ public class Util {
 
 			InputStream logoEditionInputStream = new FileInputStream(logoEditionFile);
 			NativeImage logoEditionNativeImage = NativeImage.read(logoEditionInputStream);
-			DynamicTexture logoEditionTexture = new DynamicTexture(editionIdentifier::toString, logoEditionNativeImage);
+			TextureResources logoEditionTexture = TextureResources.from2dImage(editionIdentifier::toString, logoEditionNativeImage);
 
-			Minecraft.getInstance().getTextureManager().register(Identifier.fromNamespaceAndPath(Reference.MOD_ID, "edition"), logoEditionTexture);
+			Minecraft.getInstance().getTextureManager().registerProvider(Identifier.fromNamespaceAndPath(Reference.MOD_ID, "edition"), new ExternalTextureProvider(logoEditionTexture));
 
 			logoEditionNativeImage.close();
 
@@ -120,9 +121,9 @@ public class Util {
 
 			InputStream backgroundInputStream = new FileInputStream(backgroundFile);
 			NativeImage backgroundNativeImage = NativeImage.read(backgroundInputStream);
-			DynamicTexture backgroundTexture = new DynamicTexture(backgroundIdentifier::toString, backgroundNativeImage);
+			TextureResources backgroundTexture = TextureResources.from2dImage(backgroundIdentifier::toString, backgroundNativeImage);
 
-			Minecraft.getInstance().getTextureManager().register(backgroundIdentifier, backgroundTexture);
+			Minecraft.getInstance().getTextureManager().registerProvider(backgroundIdentifier, new ExternalTextureProvider(backgroundTexture));
 
 			backgroundNativeImage.close();
 
