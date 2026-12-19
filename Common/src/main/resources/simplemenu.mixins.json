@@ -9,7 +9,7 @@
 	"GuiGraphicsMixin",
 	"LogoRendererMixin",
 	"MinecraftMixin",
-	"RealmsNotificationScreenMixin",
+	"RealmsNotificationsScreenMixin",
 	"ScreenMixin",
 	"SplashManagerMixin",
 	"TitleScreenMixin"
