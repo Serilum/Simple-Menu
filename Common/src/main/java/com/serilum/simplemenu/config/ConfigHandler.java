@@ -17,6 +17,7 @@ public class ConfigHandler extends DuskConfig {
 
 	@Entry public static boolean replaceMainMenuLogo = false;
 	@Entry public static boolean replaceMainMenuEditionLogo = false;
+	@Entry public static boolean showFullCustomLogo = false;
 
 	@Entry public static boolean setCustomBackground = false;
 
@@ -49,9 +50,12 @@ public class ConfigHandler extends DuskConfig {
 		configMetaData.put("replaceMainMenuEditionLogo", Arrays.asList(
 			"If a custom main menu 'edition' logo should be rendered. This will replace the 'Java Edition' text. An 'edition.png' file is needed. Located in './config/serilum/simplemenu/logo'. By default the image dimensions are 512x64. To remove it completely, use an empty .png file."
 		));
+		configMetaData.put("showFullCustomLogo", Arrays.asList(
+			"Whether the custom logo is shown at its full height, with the edition logo below it instead of overlapping it."
+		));
 
 		configMetaData.put("setCustomBackground", Arrays.asList(
-			"If a custom background should be rendered. A 'background.png' file is needed. Located in './config/serilum/simplemenu/background/'."
+			"If a custom background should be rendered. A 'background.png' or 'background.jpg' file is needed. Located in './config/serilum/simplemenu/background/'."
 		));
 
 		configMetaData.put("hideMinecraftRealmsButton", Arrays.asList(
