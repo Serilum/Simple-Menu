@@ -10,7 +10,7 @@
 	"LogoRendererMixin",
 	"MinecraftMixin",
     "PanoramaMixin",
-	"RealmsNotificationScreenMixin",
+	"RealmsNotificationsScreenMixin",
 	"ScreenMixin",
 	"SplashManagerMixin",
 	"TitleScreenMixin"

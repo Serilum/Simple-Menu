@@ -18,6 +18,8 @@ import org.lwjgl.sdl.SDL_Surface;
 import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -38,6 +40,8 @@ public class Util {
 	private static final File backgroundDir = new File(backgroundPath);
 	private static final File iconDir = new File(iconPath);
 	private static final File logoDir = new File(logoPath);
+
+	public static final int fullLogoHeight = 64;
 
 	public static void init() {
 		Constants.logger.info(Constants.logPrefix + "Initiating.");
@@ -118,8 +122,14 @@ public class Util {
 		if (ConfigHandler.setCustomBackground) {
 			Identifier backgroundIdentifier = Identifier.fromNamespaceAndPath(Reference.MOD_ID, "background");
 
-			InputStream backgroundInputStream = new FileInputStream(backgroundFile);
-			NativeImage backgroundNativeImage = NativeImage.read(backgroundInputStream);
+			File customBackgroundFile = getCustomBackgroundFile(backgroundFile);
+			BufferedImage backgroundBufferedImage = ImageIO.read(customBackgroundFile);
+			if (backgroundBufferedImage == null) {
+				Constants.logger.warn(Constants.logPrefix + "Unable to read the custom background, it should be a PNG or JPG image: " + customBackgroundFile.getPath());
+				return;
+			}
+
+			NativeImage backgroundNativeImage = toNativeImage(backgroundBufferedImage);
 			DynamicTexture backgroundTexture = new DynamicTexture(backgroundIdentifier::toString, backgroundNativeImage);
 
 			Minecraft.getInstance().getTextureManager().register(backgroundIdentifier, backgroundTexture);
@@ -128,6 +138,37 @@ public class Util {
 
 			Variables.loadedBackgroundImage = true;
 		}
+	}
+
+	public static File getCustomBackgroundFile(File pngBackgroundFile) {
+		File jpgBackgroundFile = new File(backgroundPath + File.separator + "background.jpg");
+		if (jpgBackgroundFile.exists()) {
+			return jpgBackgroundFile;
+		}
+
+		File jpegBackgroundFile = new File(backgroundPath + File.separator + "background.jpeg");
+		if (jpegBackgroundFile.exists()) {
+			return jpegBackgroundFile;
+		}
+
+		return pngBackgroundFile;
+	}
+
+	public static NativeImage toNativeImage(BufferedImage bufferedImage) throws IOException {
+		ByteArrayOutputStream pngOutputStream = new ByteArrayOutputStream();
+		ImageIO.write(bufferedImage, "png", pngOutputStream);
+
+		return NativeImage.read(new ByteArrayInputStream(pngOutputStream.toByteArray()));
+	}
+
+	public static boolean shouldShowFullCustomLogo() {
+		return ConfigHandler.showFullCustomLogo && ConfigHandler.replaceMainMenuLogo && Variables.loadedLogoImage;
+	}
+
+	public static int getEditionYBelowFullLogo(int vanillaEditionY) {
+		int vanillaLogoHeight = 44;
+		int vanillaEditionOverlap = 7;
+		return vanillaEditionY - vanillaLogoHeight + vanillaEditionOverlap + fullLogoHeight;
 	}
 
 	public static void openUrl(String url) {
